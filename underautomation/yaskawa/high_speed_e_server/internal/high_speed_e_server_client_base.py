@@ -30,6 +30,8 @@ import os
 clr.AddReference(os.path.realpath(os.path.join(os.path.dirname(__file__), "..", "..",  'lib', 'UnderAutomation.Yaskawa.dll')))
 from UnderAutomation.Yaskawa.HighSpeedEServer.Internal import HighSpeedEServerClientBase as high_speed_e_server_client_base
 
+
+## All wrappers that are not currently working or are not needed for now have been commented out. TODO: fix or remove them
 class HighSpeedEServerClientBase:
 	def __init__(self, _internal = 0):
 		if(_internal == 0):
@@ -41,29 +43,29 @@ class HighSpeedEServerClientBase:
 	def close(self) -> None:
 		self._instance.Close()
 	def get_alarm(self, alarm: RobotRecentAlarm) -> RobotAlarmData:
-		return RobotAlarmData(self._instance.GetAlarm(alarm._instance))
+		return RobotAlarmData(self._instance.GetAlarm(alarm))
 	def get_status_information(self) -> RobotStatusData:
 		return RobotStatusData(self._instance.GetStatusInformation())
 	def get_executing_job_information(self) -> RobotJobData:
 		return RobotJobData(self._instance.GetExecutingJobInformation())
-	def get_configuration_information(self, type: RobotControlGroup) -> RobotAxisRawData1[str]:
-		return RobotAxisRawData1[str](self._instance.GetConfigurationInformation(type._instance))
+	# def get_configuration_information(self, type: RobotControlGroup) -> RobotAxisRawData1[str]:
+	# 	return RobotAxisRawData1[str](self._instance.GetConfigurationInformation(type._instance))
 	def get_robot_cartesian_position(self) -> RobotPositionCartesianData:
 		return RobotPositionCartesianData(self._instance.GetRobotCartesianPosition())
 	def get_robot_joint_position(self) -> RobotPositionData1[int]:
 		return RobotPositionData1[int](None, self._instance.GetRobotJointPosition())
-	def get_robot_position(self, type: RobotControlGroup) -> RobotPositionData1[int]:
-		return RobotPositionData1[int](None, self._instance.GetRobotPosition(type._instance))
+	# def get_robot_position(self, type: RobotControlGroup) -> RobotPositionData1[int]:
+	# 	return RobotPositionData1[int](None, self._instance.GetRobotPosition(type._instance))
 	def get_position_error(self, type: RobotControlGroup) -> RobotPositionData1[int]:
 		return RobotPositionData1[int](None, self._instance.GetPositionError(type._instance))
-	def get_torque(self, type: RobotControlGroup) -> RobotPositionData1[int]:
-		return RobotPositionData1[int](None, self._instance.GetTorque(type._instance))
+	# def get_torque(self, type: RobotControlGroup) -> RobotPositionData1[int]:
+	# 	return RobotPositionData1[int](None, self._instance.GetTorque(type._instance))
 	def alarm_reset(self, type: AlarmResetType) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.AlarmReset(type._instance))
+		return RobotDataHeader(self._instance.AlarmReset(type))
 	def servo_command(self, command: OnOffCommandType, value: bool) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.ServoCommand(command._instance, value))
-	def switching_command(self, command: SwitchingCommands) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.SwitchingCommand(command._instance))
+		return RobotDataHeader(self._instance.ServoCommand(command, value))
+	# def switching_command(self, command: SwitchingCommands) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.SwitchingCommand(command._instance))
 	def display(self, message: str) -> RobotDataHeader:
 		return RobotDataHeader(self._instance.Display(message))
 	def start_job(self) -> RobotDataHeader:
@@ -71,67 +73,72 @@ class HighSpeedEServerClientBase:
 	def select_job(self, job: str, line: int) -> RobotDataHeader:
 		return RobotDataHeader(self._instance.SelectJob(job, line))
 	def get_management_time(self, type: ManagementTimeType, index: int=0) -> RobotManagementTimeData:
-		return RobotManagementTimeData(self._instance.GetManagementTime(type._instance, index))
-	def get_system_information(self, type: RobotSystemTypeData) -> RobotSystemInformation:
-		return RobotSystemInformation(self._instance.GetSystemInformation(type._instance))
-	def read_io(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
-		return RobotPluralData1[int](self._instance.ReadIO(firstIndex, count))
-	def write_io(self, firstIndex: int, data: typing.List[int]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteIO(firstIndex, data))
-	def read_register(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
-		return RobotPluralData1[int](self._instance.ReadRegister(firstIndex, count))
-	def write_register(self, firstIndex: int, data: typing.Any) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteRegister(firstIndex, data))
-	def read_byte(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
-		return RobotPluralData1[int](self._instance.ReadByte(firstIndex, count))
-	def write_byte(self, firstIndex: int, data: typing.List[int]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteByte(firstIndex, data))
-	def read_integer(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
-		return RobotPluralData1[int](self._instance.ReadInteger(firstIndex, count))
-	def write_integer(self, firstIndex: int, data: typing.List[int]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteInteger(firstIndex, data))
-	def read_double(self, firstIndex: int, count: int) -> RobotPluralData1[float]:
-		return RobotPluralData1[float](self._instance.ReadDouble(firstIndex, count))
-	def write_double(self, firstIndex: int, data: typing.List[float]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteDouble(firstIndex, data))
-	def read_single(self, firstIndex: int, count: int) -> RobotPluralData1[float]:
-		return RobotPluralData1[float](self._instance.ReadSingle(firstIndex, count))
-	def write_single(self, firstIndex: int, data: typing.List[float]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteSingle(firstIndex, data))
-	def read16_bytes_char(self, firstIndex: int, count: int) -> RobotPluralData1[str]:
-		return RobotPluralData1[str](self._instance.Read16BytesChar(firstIndex, count))
-	def write16_bytes_char(self, firstIndex: int, data: typing.List[str]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.Write16BytesChar(firstIndex, data))
-	def read_position_variable(self, firstIndex: int, count: int) -> RobotPluralData1[RobotPositionData1[int]]:
-		return RobotPluralData1[RobotPositionData1[int]](self._instance.ReadPositionVariable(firstIndex, count))
-	def write_position_variable(self, firstIndex: int, data: typing.List[RobotPositionData1]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WritePositionVariable(firstIndex, data._instance))
-	def read_base_position(self, firstIndex: int, count: int) -> RobotPluralData1[RobotBasePositionData]:
-		return RobotPluralData1[RobotBasePositionData](self._instance.ReadBasePosition(firstIndex, count))
-	def write_base_position(self, firstIndex: int, data: typing.List[RobotBasePositionData]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteBasePosition(firstIndex, data._instance))
-	def read_external_position(self, firstIndex: int, count: int) -> RobotPluralData1[RobotAxisRawData1[int]]:
-		return RobotPluralData1[RobotAxisRawData1[int]](self._instance.ReadExternalPosition(firstIndex, count))
-	def write_external_position(self, firstIndex: int, data: typing.List[RobotAxisRawData1]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.WriteExternalPosition(firstIndex, data._instance))
+		return RobotManagementTimeData(self._instance.GetManagementTime(type, index))
+	# def get_system_information(self, type: RobotSystemTypeData) -> RobotSystemInformation:
+	# 	return RobotSystemInformation(self._instance.GetSystemInformation(type))
+	# def read_io(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
+	# 	return RobotPluralData1[int](self._instance.ReadIO(firstIndex, count))
+	# def write_io(self, firstIndex: int, data: typing.List[int]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteIO(firstIndex, data))
+	# def read_register(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
+	# 	return RobotPluralData1[int](self._instance.ReadRegister(firstIndex, count))
+	# def write_register(self, firstIndex: int, data: typing.Any) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteRegister(firstIndex, data))
+	# def read_byte(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
+	# 	return RobotPluralData1[int](self._instance.ReadByte(firstIndex, count))
+	# def write_byte(self, firstIndex: int, data: typing.List[int]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteByte(firstIndex, data))
+	# def read_integer(self, firstIndex: int, count: int) -> RobotPluralData1[int]:
+	# 	return RobotPluralData1[int](self._instance.ReadInteger(firstIndex, count))
+	# def write_integer(self, firstIndex: int, data: typing.List[int]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteInteger(firstIndex, data))
+	# def read_double(self, firstIndex: int, count: int) -> RobotPluralData1[float]:
+	# 	return RobotPluralData1[float](self._instance.ReadDouble(firstIndex, count))
+	# def write_double(self, firstIndex: int, data: typing.List[float]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteDouble(firstIndex, data))
+	# def read_single(self, firstIndex: int, count: int) -> RobotPluralData1[float]:
+	# 	return RobotPluralData1[float](self._instance.ReadSingle(firstIndex, count))
+	# def write_single(self, firstIndex: int, data: typing.List[float]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteSingle(firstIndex, data))
+	# def read16_bytes_char(self, firstIndex: int, count: int) -> RobotPluralData1[str]:
+	# 	return RobotPluralData1[str](self._instance.Read16BytesChar(firstIndex, count))
+	# def write16_bytes_char(self, firstIndex: int, data: typing.List[str]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.Write16BytesChar(firstIndex, data))
+	# def read_position_variable(self, firstIndex: int, count: int) -> RobotPluralData1[RobotPositionData1[int]]:
+	# 	return RobotPluralData1[RobotPositionData1[int]](self._instance.ReadPositionVariable(firstIndex, count))
+	# def write_position_variable(self, firstIndex: int, data: typing.List[RobotPositionData1]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WritePositionVariable(firstIndex, data._instance))
+	# def read_base_position(self, firstIndex: int, count: int) -> RobotPluralData1[RobotBasePositionData]:
+	# 	return RobotPluralData1[RobotBasePositionData](self._instance.ReadBasePosition(firstIndex, count))
+	# def write_base_position(self, firstIndex: int, data: typing.List[RobotBasePositionData]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteBasePosition(firstIndex, data._instance))
+	# def read_external_position(self, firstIndex: int, count: int) -> RobotPluralData1[RobotAxisRawData1[int]]:
+	# 	return RobotPluralData1[RobotAxisRawData1[int]](self._instance.ReadExternalPosition(firstIndex, count))
+	# def write_external_position(self, firstIndex: int, data: typing.List[RobotAxisRawData1]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.WriteExternalPosition(firstIndex, data._instance))
 	def get_alarm_extended(self, alarm: RobotRecentAlarm) -> RobotAlarmDataExtended:
-		return RobotAlarmDataExtended(self._instance.GetAlarmExtended(alarm._instance))
-	def move_cartesian(self, x: float, y: float, z: float, rx: float, ry: float, rz: float, classification: PositionCommandClassification, speed: float, coordinate: PositionCommandOperationCoordinate, posture: RobotPosture=None, commandtype: PositionCommandType=3, RobotControlGroup: int=1, StationControlGroup: int=0, tool: int=0, userCoordinate: int=0) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.MoveCartesian(x, y, z, rx, ry, rz, classification._instance, speed, coordinate._instance, posture._instance, commandtype._instance, RobotControlGroup, StationControlGroup, tool, userCoordinate))
-	def move_joints(self, axesPulse: typing.List[int], classification: PositionCommandClassification, speed: float, commandtype: PositionCommandType=3, RobotControlGroup: int=1, StationControlGroup: int=1, tool: int=0) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.MoveJoints(axesPulse, classification._instance, speed, commandtype._instance, RobotControlGroup, StationControlGroup, tool))
-	def read32_bytes_char(self, firstIndex: int, count: int) -> RobotPluralData1[str]:
-		return RobotPluralData1[str](self._instance.Read32BytesChar(firstIndex, count))
-	def write32_bytes_char(self, firstIndex: int, data: typing.List[str]) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.Write32BytesChar(firstIndex, data))
-	def delete_file(self, name: str) -> RobotDataHeader:
-		return RobotDataHeader(self._instance.DeleteFile(name))
-	def load_file(self, name: str, content: str, onLoadFileProgress: typing.Any=None) -> typing.List[RobotDataHeader]:
-		return [RobotDataHeader(x) for x in self._instance.LoadFile(name, content, onLoadFileProgress)]
-	def get_file_list(self, pattern: str) -> RobotFileListData:
-		return RobotFileListData(self._instance.GetFileList(pattern))
-	def get_file(self, name: str, onGetFileProgress: typing.Any=None) -> RobotFileContentData:
-		return RobotFileContentData(self._instance.GetFile(name, onGetFileProgress))
+		return RobotAlarmDataExtended(self._instance.GetAlarmExtended(alarm))
+	def move_cartesian(self, x: float, y: float, z: float, rx: float, ry: float, rz: float, classification: PositionCommandClassification, 
+								speed: float, coordinate: PositionCommandOperationCoordinate, posture: RobotPosture=RobotPosture.from_integer(0), 
+								commandtype: PositionCommandType=PositionCommandType.LinkAbsolute, RobotControlGroup: int=1, StationControlGroup: int=0, 
+								tool: int=0, userCoordinate: int=0) -> RobotDataHeader:
+		return RobotDataHeader(self._instance.MoveCartesian(x, y, z, rx, ry, rz, classification,
+								speed, coordinate, posture._instance, commandtype, RobotControlGroup, StationControlGroup, 
+        						tool, userCoordinate))
+	def move_joints(self, axesPulse: typing.List[int], classification: PositionCommandClassification, speed: float, commandtype: PositionCommandType=PositionCommandType.LinkAbsolute, RobotControlGroup: int=1, StationControlGroup: int=0, tool: int=0) -> RobotDataHeader:
+		return RobotDataHeader(self._instance.MoveJoints(axesPulse, classification, speed, commandtype, RobotControlGroup, StationControlGroup, tool))
+	# def read32_bytes_char(self, firstIndex: int, count: int) -> RobotPluralData1[str]:
+	# 	return RobotPluralData1[str](self._instance.Read32BytesChar(firstIndex, count))
+	# def write32_bytes_char(self, firstIndex: int, data: typing.List[str]) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.Write32BytesChar(firstIndex, data))
+	# def delete_file(self, name: str) -> RobotDataHeader:
+	# 	return RobotDataHeader(self._instance.DeleteFile(name))
+	# def load_file(self, name: str, content: str, onLoadFileProgress: typing.Any=None) -> typing.List[RobotDataHeader]:
+	# 	return [RobotDataHeader(x) for x in self._instance.LoadFile(name, content, onLoadFileProgress)]
+	# def get_file_list(self, pattern: str) -> RobotFileListData:
+	# 	return RobotFileListData(self._instance.GetFileList(pattern))
+	# def get_file(self, name: str, onGetFileProgress: typing.Any=None) -> RobotFileContentData:
+	# 	return RobotFileContentData(self._instance.GetFile(name, onGetFileProgress))
 	@property
 	def ip(self) -> str:
 		return self._instance.IP
